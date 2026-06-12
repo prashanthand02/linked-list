@@ -11,50 +11,59 @@ function node(value) {
 
 // factory function to represent the full list 
 function linkedList() {
-    let head = null;
-    let tail = null ;
-    let lenght = 0;
+    let headNode = null;
+    let tailNode = null ;
+    let length = 0;
 
     function append(value) {
         const newNode = node(value);
 
-        if (lenght === 0) {
-            head = newNode;
-            tail = newNode;
+        if (length === 0) {
+            headNode = newNode;
+            tailNode = newNode;
         } else {
-            tail.nextNode = newNode
-            tail = newNode;
+            tailNode.nextNode = newNode
+            tailNode = newNode;
         }
 
-        lenght++;
+        length++;
     };
 
     function prepend(value) {
         const newNode = node(value);
 
-        if (lenght === 0) {
-            head = newNode;
-            tail = newNode;
+        if (length === 0) {
+            headNode = newNode;
+            tailNode = newNode;
         } else {
-            newNode.nextNode = head;
-            head = newNode;
+            newNode.nextNode = headNode;
+            headNode = newNode;
         };
 
         length++;
     };
 
     function size() {
-        return lenght;
+        return length;
+    };
+
+    function head() {
+        if(length !== 0) {
+            return headNode;
+        } else {
+            return undefined;
+        };
     };
 
     return {
-        append, prepend, size
+        append, prepend, size, head
     }
 };
 
 const a = linkedList();
-a.append(10);
 a.append(20);
 a.append(30);
 a.append(40);
+a.append(50);
 console.log(a.size());
+console.log(a.head());
