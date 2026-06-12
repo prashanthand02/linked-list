@@ -64,7 +64,7 @@ function linkedList() {
 
     function at(idx) {
         let currNode = headNode;
-        let currIdx = 1;
+        let currIdx = 0;
 
         while (currIdx < idx) {
             currNode = currNode.nextNode;
@@ -81,15 +81,41 @@ function linkedList() {
         if (length !== 0) {
             const prevHead = headNode;
             headNode = headNode.nextNode;
-            length -= 1;
+            length--;
             return prevHead; 
         } else 
             return undefined;
     };
 
+    function contains(value) {
+        if (length !== 0) {
+            let currNode = headNode;
+            
+            while (currNode !== null) {
+                if (currNode.value === value) {
+                    return true;
+                } 
+
+                currNode = currNode.nextNode;
+            };
+
+            return false;
+
+        } else {
+            return undefined;
+        }
+    };
+
     return {
-        append, prepend, size, head, tail, at, pop
+        append, prepend, size, head, tail, at, pop, contains
     }
 };
 
 
+const a = linkedList();
+a.append(10);
+a.append(20);
+a.append(30);
+a.append(40);
+console.log(a.contains(30));
+console.log(a.contains(50));
