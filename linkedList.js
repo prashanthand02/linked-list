@@ -106,16 +106,30 @@ function linkedList() {
         }
     };
 
+    function findIndex(value) {
+        if (length !== 0) {
+            let currNode = headNode;
+            let currIdx = 0;
+
+            while (currNode !== null) {
+                if (currNode.value === value) {
+                    return currIdx;
+                };
+
+                currNode = currNode.nextNode;
+                currIdx++;
+            };
+
+            return -1;
+        } else {
+            return undefined;
+        };
+    };
+
     return {
-        append, prepend, size, head, tail, at, pop, contains
+        append, prepend, size, head, tail, at, pop, contains, findIndex
     }
 };
 
 
-const a = linkedList();
-a.append(10);
-a.append(20);
-a.append(30);
-a.append(40);
-console.log(a.contains(30));
-console.log(a.contains(50));
+
