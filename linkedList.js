@@ -77,15 +77,19 @@ function linkedList() {
             return undefined;
     };
 
+    function pop() {
+        if (length !== 0) {
+            const prevHead = headNode;
+            headNode = headNode.nextNode;
+            length -= 1;
+            return prevHead; 
+        } else 
+            return undefined;
+    };
+
     return {
-        append, prepend, size, head, tail, at
+        append, prepend, size, head, tail, at, pop
     }
 };
 
-const a = linkedList();
-a.append(10);
-a.append(20);
-a.append(30);
-console.log(a.size());
-console.log(a.head());
-console.log(a.at(2));
+
