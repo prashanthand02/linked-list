@@ -1,11 +1,8 @@
 // factory function for node of the linked list 
 function node(value) {
-    this.value = value;
-    this.nextNode = null;
-
     return {
-        value,
-        nextNode
+        value: value,
+        nextNode: null 
     };
 };
 
@@ -207,3 +204,16 @@ function linkedList() {
         append, prepend, size, head, tail, at, pop, contains, findIndex, toString, insert, removeAt
     }
 };
+
+// const list = linkedList();
+
+// list.append("dog");
+// list.append("cat");
+// list.append("parrot");
+// list.append("hamster");
+// list.append("snake");
+// list.append("turtle");
+
+// console.log(list.toString());
+
+export { node, linkedList }; 
