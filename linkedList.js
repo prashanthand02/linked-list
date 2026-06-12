@@ -160,6 +160,7 @@ function linkedList() {
             newNode.nextNode = headNode;
             headNode = newNode;
             length++;
+
         } else {
             let currIdx = 0;
             let currNode = headNode;
@@ -173,20 +174,36 @@ function linkedList() {
             currNode.nextNode = newNode;
             length++
         };
+    };
+
+    function removeAt(index) {
+        if (index < 0 || index > length) {
+            throw new RangeError(`Index out of bounds!`);
+        }
+
+        if (index === 0) {
+            headNode = headNode.nextNode;
+            length--;
+        } else {
+            let currIdx = 0;
+            let currNode = headNode;
+            let prevNode = null;
+
+            while (currIdx !== index) {
+                if (currIdx === index - 1) {
+                    prevNode = currNode;
+                }
+                currNode = currNode.nextNode;
+                currIdx++ 
+            };
+
+            prevNode.nextNode = currNode.nextNode;
+            length--;
+
+        };
     }
 
     return {
-        append, prepend, size, head, tail, at, pop, contains, findIndex, toString, insert
+        append, prepend, size, head, tail, at, pop, contains, findIndex, toString, insert, removeAt
     }
 };
-
-const a = linkedList();
-a.append(10);
-a.append(20);
-a.append(30);
-a.append(40);
-a.prepend(50);
-console.log(a.size());
-console.log(a.toString());
-a.insert(2, 60);
-console.log(a.toString());
