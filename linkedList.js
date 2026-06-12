@@ -121,15 +121,35 @@ function linkedList() {
             };
 
             return -1;
+
         } else {
             return undefined;
         };
     };
 
+    function toString() {
+        let stringedList = ``;
+        if (length !== 0) {
+            let currNode = headNode;
+
+            while (currNode !== null) {
+                stringedList += `(${currNode.value}) -> `;
+
+                currNode = currNode.nextNode;
+            };
+
+            if (currNode === null) {
+                stringedList += `null`;
+            };
+            return stringedList;
+
+        } else {
+            stringedList = "``";
+            return stringedList;
+        }
+    };
+
     return {
-        append, prepend, size, head, tail, at, pop, contains, findIndex
+        append, prepend, size, head, tail, at, pop, contains, findIndex, toString
     }
 };
-
-
-
