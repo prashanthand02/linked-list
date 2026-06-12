@@ -62,8 +62,30 @@ function linkedList() {
             return undefined; 
     };
 
+    function at(idx) {
+        let currNode = headNode;
+        let currIdx = 1;
+
+        while (currIdx < idx) {
+            currNode = currNode.nextNode;
+            currIdx++;
+        };
+
+        if (currNode !== null)
+            return currNode;
+        else 
+            return undefined;
+    };
+
     return {
-        append, prepend, size, head, tail
+        append, prepend, size, head, tail, at
     }
 };
 
+const a = linkedList();
+a.append(10);
+a.append(20);
+a.append(30);
+console.log(a.size());
+console.log(a.head());
+console.log(a.at(2));
