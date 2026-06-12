@@ -29,12 +29,32 @@ function linkedList() {
         lenght++;
     };
 
+    function prepend(value) {
+        const newNode = node(value);
+
+        if (lenght === 0) {
+            head = newNode;
+            tail = newNode;
+        } else {
+            newNode.nextNode = head;
+            head = newNode;
+        };
+
+        length++;
+    };
+
+    function size() {
+        return lenght;
+    };
+
     return {
-        append,
+        append, prepend, size
     }
 };
 
 const a = linkedList();
 a.append(10);
 a.append(20);
-console.log(a);
+a.append(30);
+a.append(40);
+console.log(a.size());
