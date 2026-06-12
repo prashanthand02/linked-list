@@ -55,15 +55,15 @@ function linkedList() {
         };
     };
 
+    function tail() {
+        if (length !== 0) 
+            return tailNode;
+        else 
+            return undefined; 
+    };
+
     return {
-        append, prepend, size, head
+        append, prepend, size, head, tail
     }
 };
 
-const a = linkedList();
-a.append(20);
-a.append(30);
-a.append(40);
-a.append(50);
-console.log(a.size());
-console.log(a.head());
